@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wraith</title>
+<meta name="description" content="A one-seat Mach 3 reconnaissance jet that exists only on a computer. Fly around it, open it up and check the math.">
+<meta property="og:title" content="Wraith">
+<meta property="og:description" content="A one-seat Mach 3 reconnaissance jet that exists only on a computer. Fly around it, open it up and check the math.">
+<meta property="og:image" content="https://7evyr.github.io/img/wraith.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=my5i1qyf">
+<script>try{if(+localStorage.nerds||location.hash==="#nerds")document.documentElement.classList.add("nerds")}catch(e){}</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="side"></div><div id="shade"></div><div id="tags"><span data-k="len">118 ft</span><span data-k="span">55 ft</span><span data-k="lip">Shock wave</span><span data-k="cg">Balance point</span></div><div id="tip"></div></div>
+<p id="note" role="status"></p>
+
+<header class="bar">
+  <a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>my stuff</a>
+  <button id="nerd-switch" class="switch" role="switch" aria-checked="false"><span>Info for nerds</span><i aria-hidden="true"></i></button>
+</header>
+
+<main>
+<section data-ch="hero" class="hero"><div class="words">
+  <h1>Wraith</h1>
+  <p class="lead">A one-seat Mach 3 reconnaissance jet that exists only on a computer. It is modeled in 588 parts, from the fuel tanks to the throttles.</p>
+  <button class="pill" data-look>Open the 3D view</button>
+</div></section>
+
+<section data-ch="shape"><div class="words">
+  <h2>Shaped like a dart</h2>
+  <p>It is 118 feet long and only 55 feet wide. The sharp ridge down each side of the nose blends the body into one big triangular wing.</p>
+  <div class="more"><div>
+    <h3>Why the wing sweeps back so far</h3>
+    <p>At Mach 3.15 the nose drags a cone of pressure behind it. The edge of that cone sits at</p>
+    <p class="eq">sin<sup>−1</sup>(1 ÷ 3.15) = 18.5° from the flight path</p>
+    <p>The wing edge sits at 24.0°, just outside the cone. The air crosses that edge at only 3.15 × sin(24.0°) = Mach 1.28, which keeps the drag of a thin wing down.</p>
+    <table><tbody>
+      <tr><th scope="row">Wing area</th><td>1,700 sq ft</td></tr>
+      <tr><th scope="row">Leading edge sweep</th><td>66.0°</td></tr>
+      <tr><th scope="row">Wing thickness</th><td>2.5% of its depth</td></tr>
+      <tr><th scope="row">Lift to drag at Mach 3.15</th><td>5.06</td></tr>
+      <tr><th scope="row">Lift to drag at Mach 0.85</th><td>8.04</td></tr>
+    </tbody></table>
+  </div></div>
+</div></section>
+
+<section data-ch="inlet"><div class="words">
+  <h2>First, slow the air down</h2>
+  <p>At Mach 3 the air arrives far too fast for an engine to use. The cone in front of each intake makes a shock wave that slows the air and squeezes it on the way in.</p>
+  <div class="more"><div>
+    <h3>Move the shock wave</h3>
+    <p>The cone has a 13° half angle. Its tip is placed so the shock touches the intake lip at exactly Mach 3.15. Change the speed and it misses.</p>
+    <label class="slide"><span>Speed</span><output id="machv"></output><input id="mach" type="range" min="1.8" max="3.8" step="0.01" value="3.15"></label>
+    <table><tbody>
+      <tr><th scope="row">Shock angle</th><td id="sdeg"></td></tr>
+      <tr><th scope="row">Shock passes the lip</th><td id="miss"></td></tr>
+      <tr><th scope="row">True speed at 78,700 ft</th><td id="speed"></td></tr>
+      <tr><th scope="row">Air brought to a stop reaches</th><td id="t0"></td></tr>
+      <tr><th scope="row">Ideal squeeze from speed alone</th><td id="p0"></td></tr>
+    </tbody></table>
+    <p class="eq">T<sub>0</sub> = T (1 + 0.2 M²)</p>
+    <p class="eq">p<sub>0</sub> ÷ p = (1 + 0.2 M²)<sup>3.5</sup></p>
+    <p>The shock angle is solved live from the Taylor–Maccoll equations for flow over a cone. Real intakes lose some of that squeeze to the shocks and the walls.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="engine"><div class="words">
+  <h2>Two engines with afterburners</h2>
+  <p>The compressor squeezes the air again, the burner cans add fuel and the turbine keeps it all spinning. Behind that, the afterburner burns more fuel in the tail pipe for extra push.</p>
+  <div class="more"><div>
+    <h3>Getting past the speed of sound</h3>
+    <p>Drag peaks around Mach 1, right when the plane is still heavy. The study assumes 32,500 lb of thrust from each engine at sea level and checks what is left over at full power.</p>
+    <table><thead><tr><th scope="col">Height</th><th scope="col">Thrust left over</th></tr></thead><tbody>
+      <tr><th scope="row">40,000 ft</th><td>−3,648 lb</td></tr>
+      <tr><th scope="row">35,000 ft</th><td>+1,038 lb</td></tr>
+      <tr><th scope="row">30,000 ft</th><td>+4,918 lb</td></tr>
+      <tr><th scope="row">27,000 ft</th><td>+7,247 lb</td></tr>
+    </tbody></table>
+    <p>At 40,000 feet it can’t get through. It has to speed up lower, in thicker air, and climb afterward.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="fuel"><div class="words">
+  <h2>More than half fuel</h2>
+  <p>It takes off with 80,028 pounds of fuel, a little over half its total weight. Nine tanks empty in a set order so the plane stays balanced the whole way.</p>
+  <div class="panel">
+    <p id="phase" aria-live="off"></p>
+    <input id="flight" type="range" min="0" max="8" step="0.01" value="0" aria-label="Point in the flight">
+    <dl><div><dt>Fuel left</dt><dd id="left"></dd></div><div><dt>Total weight</dt><dd id="weight"></dd></div></dl>
+    <button class="pill" id="play">Fly the mission</button>
+  </div>
+  <div class="more"><div>
+    <h3>Keeping it balanced</h3>
+    <p>The balance point has to stay inside a window that moves back as the plane speeds up. The white mark under the plane shows both. The tightest moment has half a foot to spare.</p>
+    <table><tbody>
+      <tr><th scope="row">Balance point, from the nose</th><td id="cg"></td></tr>
+      <tr><th scope="row">Allowed window</th><td id="win"></td></tr>
+    </tbody></table>
+    <p class="eq">balance = Σ (weight × distance) ÷ Σ weight</p>
+    <table><thead><tr><th scope="col">Tank</th><th scope="col">Now, lb</th><th scope="col">Holds, lb</th><th scope="col">Center, ft</th></tr></thead><tbody id="tanks"></tbody></table>
+    <p>Tank sizes were measured on the 3D model after everything else was cut out of them. Each cubic foot of body tank counts as 41.6 lb of usable fuel, after walls, spare space and hot fuel expansion. The two wing tanks share one row.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="pass"><div class="words">
+  <h2>What it is for</h2>
+  <p>Over the target it slows to Mach 0.85 and takes pictures for five minutes through a window in its belly. Then it speeds up and flies home at Mach 3.15 for half an hour.</p>
+  <div class="more"><div>
+    <h3>Where the fuel goes</h3>
+    <p>Speeding up costs more fuel than the entire half hour at Mach 3.15.</p>
+    <table><tbody>
+      <tr><th scope="row">Camera pass</th><td>Mach 0.85 at 39,400 ft</td></tr>
+      <tr><th scope="row">Speeding up burns</th><td>28,123 lb</td></tr>
+      <tr><th scope="row">Fast leg</th><td>Mach 3.15 at 78,700 ft</td></tr>
+      <tr><th scope="row">Half an hour covers</th><td>912 nautical miles</td></tr>
+      <tr><th scope="row">Half an hour burns</th><td>21,881 lb</td></tr>
+    </tbody></table>
+    <p>The slow pass is deliberate. A fast plane is a hot plane, and heat is easy to see. How hard it would be to detect has not been worked out.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="seat"><div class="words">
+  <h2>The pilot’s view</h2>
+  <p>One seat, four screens, a wall of backup dials and a rocket seat underneath. The switches, breakers and warning lights all have their labels.</p>
+  <div class="more"><div>
+    <h3>What is in the model</h3>
+    <table><tbody>
+      <tr><th scope="row">Parts in the whole plane</th><td>588</td></tr>
+      <tr><th scope="row">Triangles in the full model</th><td>4.87 million</td></tr>
+      <tr><th scope="row">Of those, cockpit and pilot</th><td>695,000</td></tr>
+      <tr><th scope="row">Triangles on this page</th><td>2.24 million</td></tr>
+      <tr><th scope="row">Download for this page’s model</th><td>7.7 MB</td></tr>
+    </tbody></table>
+    <p>The worn paint, panel lines and screws on the skin are drawn by a shader while you look at them, so they add nothing to the download.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="gear"><div class="words">
+  <h2>Back on the ground</h2>
+  <p>It stands on ten tires. The eight under the wing carry about nine tenths of the weight and the two at the nose carry the rest.</p>
+  <div class="more"><div>
+    <h3>Loads on the wheels</h3>
+    <table><thead><tr><th scope="col"></th><th scope="col">Takeoff</th><th scope="col">Landing</th></tr></thead><tbody>
+      <tr><th scope="row">Weight on the nose</th><td>10.3%</td><td>7.6%</td></tr>
+      <tr><th scope="row">Each main tire</th><td>17,458 lb</td><td>9,655 lb</td></tr>
+      <tr><th scope="row">Each nose tire</th><td>7,993 lb</td><td>3,193 lb</td></tr>
+      <tr><th scope="row">Tilt before it tips back</th><td>30.1°</td><td>23.3°</td></tr>
+    </tbody></table>
+  </div></div>
+</div></section>
+
+<section data-ch="fly"><div class="words">
+  <h2>Would it fly?</h2>
+  <p>On paper it reaches a target 336 nautical miles away and gets home with fuel left. If the drag turns out 10% worse, that falls to 118. No wind tunnel or airflow simulation has tested any of it.</p>
+  <div class="more"><div>
+    <h3>Break it yourself</h3>
+    <p>Each setting is its own run of the full study, 1,001 in total. The page looks up the result.</p>
+    <label class="slide"><span>Time at Mach 3.15</span><output id="cmv"></output><input id="cm" type="range" min="0" step="1"></label>
+    <label class="slide"><span>Drag</span><output id="cdv"></output><input id="cd" type="range" min="0" step="1"></label>
+    <label class="slide"><span>Empty weight</span><output id="clv"></output><input id="cl" type="range" min="0" step="1"></label>
+    <div class="result" aria-live="polite"><span>Reach</span><strong id="radius"></strong></div>
+    <table><tbody>
+      <tr><th scope="row">Fuel at takeoff</th><td id="rfuel"></td></tr>
+      <tr><th scope="row">Burned speeding up</th><td id="rup"></td></tr>
+      <tr><th scope="row">Burned at Mach 3.15</th><td id="rburn"></td></tr>
+      <tr><th scope="row">Covered at Mach 3.15</th><td id="rfast"></td></tr>
+      <tr><th scope="row">Lift to drag at Mach 3.15</th><td id="rld"></td></tr>
+    </tbody></table>
+    <button class="pill quiet" id="creset">Reset</button>
+    <h3>Weakest points</h3>
+    <p>In a hard 2.5 g pull with full tanks, the body needs 16,604 lb of structure and the weight estimate holds 16,642 lb. It passes by 38 lb, which is no real margin.</p>
+    <p>Drag comes from formulas and the engine’s fuel use is an assumption. Bending was checked as a simple beam, without heat or twisting. All reaches include 8,000 lb of fuel left at landing.</p>
+  </div></div>
+</div></section>
+
+<section data-ch="end" class="end"><div class="words">
+  <h2>Look around it yourself</h2>
+  <p>Turn it, open the skin or sit in the seat. Point at a part or tap it to see its name.</p>
+  <div class="row"><button class="pill" data-look>Open the 3D view</button><a class="pill quiet" href="../">Back to my stuff</a></div>
+  <p class="fine">Surface scans from ambientCG and Poly Haven, CC0. Drawn with three.js. <a href="licenses.txt">Licenses</a></p>
+</div></section>
+</main>
+
+<nav class="tools" aria-label="3D view">
+  <div class="group"><button data-view="out" aria-pressed="true">Outside</button><button data-view="in" aria-pressed="false">Inside</button><button data-view="seat" aria-pressed="false">Cockpit</button><button data-gear aria-pressed="false">Wheels</button></div>
+  <button id="done">Done</button>
+</nav>
+<script src="app.js?v=my5i1qyf" defer></script>
+</body>
+</html>
