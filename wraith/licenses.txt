@@ -26,10 +26,3 @@ THE SOFTWARE.
 meshoptimizer decoder (MIT)
 Copyright (c) 2016-2026 Arseny Kapoulkine
 https://github.com/zeux/meshoptimizer
-
-three-mesh-bvh (MIT)
-Copyright (c) 2018 Garrett Johnson
-https://github.com/gkjohnson/three-mesh-bvh
-
-Surface scans
-Made from CC0 materials by ambientCG (https://ambientcg.com) and Poly Haven (https://polyhaven.com).
