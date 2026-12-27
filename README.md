@@ -28,6 +28,6 @@ Put a comma between items, none after the last one. The page updates about a min
 
 ## Wraith
 
-`wraith/` is the 3D showcase of the Wraith jet. `wraith/#nerds` opens it with the calculations showing and `wraith/#look` opens the free 3D view. The code in `app.js` is a build; its source is kept outside this repo. Library and texture licenses are in `wraith/licenses.txt`.
+`wraith/` shows the Wraith jet opening into its layers as you scroll. The pictures are ray traced in Blender from the full model: 120 for wide screens (`wide.bin`), 72 for phones (`tall.bin`), and one sharp picture of each end for looking closer. `wraith/info/` has the numbers and calculations. The code in `app.js` is a build; its source is kept outside this repo.
 
 The Inter typeface (`inter.woff2`) is under the SIL Open Font License 1.1 (`Inter-LICENSE.txt`).

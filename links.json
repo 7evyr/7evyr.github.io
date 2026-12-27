@@ -16,7 +16,7 @@
       "title": "Wraith",
       "desc": "A Mach 3 reconnaissance jet that exists only on a computer, modeled in 588 parts with a nine-tank fuel balance and a range study behind it.",
       "image": "img/wraith.jpg",
-      "action": "See it in 3D",
+      "action": "Take it apart",
       "url": "wraith/",
       "kind": "Aircraft",
       "scene": "jet"

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wraith info</title>
+<meta name="description" content="Sizes, weights and calculations behind the Wraith.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.css?v=my5mltkz">
+</head>
+<body class="info">
+<header><a href="../">Wraith</a></header>
+<main>
+<h1>Info</h1>
+<p>The Wraith is a design study. It has never been built or flown, and no wind tunnel or airflow simulation has tested it. These numbers come from the study’s own formulas and from measuring the 3D model.</p>
+
+<h2>Size and speed</h2>
+<table><tbody>
+<tr><th scope="row">Length</th><td>118 ft</td></tr>
+<tr><th scope="row">Wingspan</th><td>55 ft</td></tr>
+<tr><th scope="row">Weight with fuel</th><td>155,650 lb</td></tr>
+<tr><th scope="row">Weight without fuel</th><td>75,622 lb</td></tr>
+<tr><th scope="row">Cruise</th><td>Mach 3.15 at 78,700 ft</td></tr>
+<tr><th scope="row">True speed</th><td>2,098 mph</td></tr>
+<tr><th scope="row">Crew</th><td>1</td></tr>
+</tbody></table>
+
+<h2>Wing</h2>
+<p>At Mach 3.15 the nose drags a cone of pressure behind it. The edge of the cone sits at</p>
+<p class="eq">sin<sup>−1</sup>(1 ÷ 3.15) = 18.5° from the flight path</p>
+<p>The wing edge sits at 24.0°, just outside the cone. The air crosses that edge at only 3.15 × sin(24.0°) = Mach 1.28, which keeps the drag of a thin wing down.</p>
+<table><tbody>
+<tr><th scope="row">Wing area</th><td>1,700 sq ft</td></tr>
+<tr><th scope="row">Leading edge sweep</th><td>66.0°</td></tr>
+<tr><th scope="row">Lift to drag at Mach 3.15</th><td>5.06</td></tr>
+<tr><th scope="row">Lift to drag at Mach 0.85</th><td>8.04</td></tr>
+</tbody></table>
+
+<h2>Air intakes</h2>
+<p>The cone in front of each engine makes a shock wave that slows the air and squeezes it on the way in. The cone has a 13° half angle, and its tip is placed so the shock touches the intake lip at exactly Mach 3.15.</p>
+<table><tbody>
+<tr><th scope="row">Shock angle</th><td>23.0°</td></tr>
+<tr><th scope="row">Air brought to a stop reaches</th><td>385 °C</td></tr>
+<tr><th scope="row">Ideal squeeze from speed alone</th><td>46 times</td></tr>
+</tbody></table>
+<p class="eq">T<sub>0</sub> = T (1 + 0.2 M²)</p>
+<p class="eq">p<sub>0</sub> ÷ p = (1 + 0.2 M²)<sup>3.5</sup></p>
+<p>The shock angle comes from the Taylor–Maccoll equations for flow over a cone. Real intakes lose some of that squeeze to the shocks and the walls.</p>
+
+<h2>Getting past Mach 1</h2>
+<p>Drag peaks around Mach 1, while the plane is still heavy. The study assumes 32,500 lb of thrust from each engine at sea level and checks what is left over at full power.</p>
+<table><thead><tr><th scope="col">Height</th><th scope="col">Thrust left over</th></tr></thead><tbody>
+<tr><th scope="row">40,000 ft</th><td>−3,648 lb</td></tr>
+<tr><th scope="row">35,000 ft</th><td>+1,038 lb</td></tr>
+<tr><th scope="row">30,000 ft</th><td>+4,918 lb</td></tr>
+<tr><th scope="row">27,000 ft</th><td>+7,247 lb</td></tr>
+</tbody></table>
+<p>At 40,000 feet it can’t get through. It has to speed up lower, in thicker air, and climb afterward.</p>
+
+<h2>Fuel and balance</h2>
+<p>Fuel is a little over half the takeoff weight. Nine tanks empty in a set order so the balance point stays inside a window that moves back as the plane speeds up. Distances are measured from the nose.</p>
+<table><thead><tr><th scope="col">Point in the flight</th><th scope="col">Fuel, lb</th><th scope="col">Balance, ft</th><th scope="col">Window, ft</th></tr></thead><tbody>
+<tr><th scope="row">Fueled up</th><td>80,028</td><td>68.6</td><td>64.2 to 70.3</td></tr>
+<tr><th scope="row">After the climb</th><td>72,245</td><td>69.8</td><td>66.2 to 70.3</td></tr>
+<tr><th scope="row">Arriving at the target</th><td>65,978</td><td>70.0</td><td>66.2 to 72.3</td></tr>
+<tr><th scope="row">After the camera pass</th><td>59,711</td><td>69.8</td><td>66.2 to 72.3</td></tr>
+<tr><th scope="row">Partway through speeding up</th><td>42,837</td><td>71.8</td><td>69.2 to 72.3</td></tr>
+<tr><th scope="row">Reaching Mach 3.15</th><td>31,588</td><td>72.4</td><td>69.2 to 73.2</td></tr>
+<tr><th scope="row">Slowing down</th><td>9,707</td><td>70.4</td><td>69.2 to 73.2</td></tr>
+<tr><th scope="row">On the way down</th><td>8,853</td><td>70.1</td><td>69.2 to 72.3</td></tr>
+<tr><th scope="row">Landing</th><td>8,000</td><td>69.8</td><td>66.2 to 70.3</td></tr>
+</tbody></table>
+<p class="eq">balance = Σ (weight × distance) ÷ Σ weight</p>
+<table><thead><tr><th scope="col">Tank</th><th scope="col">Holds, lb</th><th scope="col">Center, ft</th></tr></thead><tbody>
+<tr><th scope="row">Front 1</th><td>6,403</td><td>35.4</td></tr>
+<tr><th scope="row">Added front</th><td>4,684</td><td>42.0</td></tr>
+<tr><th scope="row">Front 2</th><td>10,075</td><td>48.7</td></tr>
+<tr><th scope="row">Center</th><td>25,441</td><td>67.9</td></tr>
+<tr><th scope="row">Wings</th><td>12,989</td><td>73.9</td></tr>
+<tr><th scope="row">Aft</th><td>8,609</td><td>84.7</td></tr>
+<tr><th scope="row">Tail</th><td>8,643</td><td>92.7</td></tr>
+<tr><th scope="row">Rear</th><td>5,662</td><td>100.0</td></tr>
+</tbody></table>
+<p>Tank sizes were measured on the 3D model after everything else was cut out of them. The two wing tanks share one row.</p>
+
+<h2>Range</h2>
+<p>On paper it reaches a target 336 nautical miles away, spends half an hour at Mach 3.15 on the way home and lands with 8,000 lb of fuel left. A little extra drag or weight cuts that quickly.</p>
+<table><thead><tr><th scope="col">If the drag is</th><th scope="col">Reach, nautical miles</th></tr></thead><tbody>
+<tr><th scope="row">As worked out</th><td>336</td></tr>
+<tr><th scope="row">2% worse</th><td>288</td></tr>
+<tr><th scope="row">4% worse</th><td>243</td></tr>
+<tr><th scope="row">6% worse</th><td>199</td></tr>
+<tr><th scope="row">10% worse</th><td>118</td></tr>
+<tr><th scope="row">14% worse</th><td>0</td></tr>
+</tbody></table>
+<table><thead><tr><th scope="col">If the empty weight is</th><th scope="col">Reach, nautical miles</th></tr></thead><tbody>
+<tr><th scope="row">2,000 lb lighter</th><td>457</td></tr>
+<tr><th scope="row">As worked out</th><td>336</td></tr>
+<tr><th scope="row">2,000 lb heavier</th><td>219</td></tr>
+<tr><th scope="row">4,000 lb heavier</th><td>107</td></tr>
+</tbody></table>
+
+<h2>Weakest points</h2>
+<p>In a hard 2.5 g pull with full tanks, the body needs 16,604 lb of structure and the weight estimate holds 16,642 lb. It passes by 38 lb, which is no real margin.</p>
+<p>Drag comes from formulas and the engine’s fuel use is an assumption. Bending was checked as a simple beam, without heat or twisting.</p>
+
+<h2>The model</h2>
+<p>The jet has 588 parts and 4.87 million triangles. The pictures are ray traced from it in Blender. The wheels are left out, and the engines are pulled apart lengthwise.</p>
+</main>
+</body>
+</html>
